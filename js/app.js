@@ -54,13 +54,14 @@ getCatFact();
 
 let myName = "Viktor";
 
-fetch("https://webhook.site/3c2f9f99-72bf-41e3-b19f-0e0b51362d01", {
+fetch("https://hooks.zapier.com/hooks/catch/8338993/ujs9jj9/", {
   method: "POST",
   headers: {
     "Content-Type": "application/json",
   },
   body: JSON.stringify({
     name: myName,
+    score: 21
   })
 })
   .then(response => response.text())
