@@ -66,3 +66,14 @@ fetch("https://hooks.zapier.com/hooks/catch/8338993/ujs9jj9/", {
 })
   .then(response => response.text())
 .then(data => console.log(data));
+
+async function getScoreBoard() {
+  let response = await fetch("https://script.google.com/macros/s/AKfycbys5aEPMvNCutyhNYYCcQcCjzsi2UtqNspmKyCH-AicJxJbCJMrAoT0LUaYaXhTWA8n/exec");
+  let data = await response.json();
+  console.log(data);
+
+  data.sort((a, b) => b.score - a.score);
+
+  console.table(data);
+}
+getScoreBoard();
